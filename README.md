@@ -34,6 +34,10 @@ uv run agents serve    # run it as a durable worker (self-hosted)
 Connect Google Drive in [Mistral Studio](https://console.mistral.ai/build/connectors)
 before the first real run, so the agent can read your files as you.
 
+See **[docs/HANDOFF.md](docs/HANDOFF.md)** for the full run book: prerequisites, how to
+interact with the agent through Vibe (Vibe Code Web link, terminal chat, Session API), a
+first-run verification checklist, limits and troubleshooting.
+
 ## Test it
 
 ```bash
