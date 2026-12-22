@@ -53,3 +53,10 @@ column profiling, filter stacking and reset, group-by aggregates, and the trap c
   agent re-downloads and reloads the file from the link earlier in the conversation.
 - A session ends after 24 h idle or 24 h total by default; a new conversation starts fresh.
 - Filtering and group-by aggregates only — no joins, plots or arbitrary transformations.
+
+## College tutorial
+
+**[docs/TUTORIAL.md](docs/TUTORIAL.md)** is a step-by-step tutorial built around this agent:
+learning outcomes, eight teaching modules with timings, hands-on labs, the demo dataset with
+an answer key (`examples/sales_demo.csv`), quizzes, capstone exercises, a troubleshooting
+table, diagrams (`docs/images/`) and a screenshot capture checklist for classroom use.

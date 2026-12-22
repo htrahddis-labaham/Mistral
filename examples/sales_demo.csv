@@ -1,0 +1,7 @@
+region,month,product,units,revenue,note
+East,2024-01,Widget,10,1000.0,first
+East,2024-02,Widget,20,2000.0,
+West,2024-01,Gadget,5,500.0,bulk
+West,2024-02,Gadget,15,1500.0,bulk
+East,2024-03,Gadget,7,700.0,
+West,2024-03,Widget,25,2500.0,promo
