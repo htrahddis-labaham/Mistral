@@ -161,9 +161,11 @@ capture their own terminals (optional Screenshot 1, see Appendix D).*
    Contributor) — an admin assigns it under *Organization → Workspaces → Members* in the
    admin console.
 
-📸 **Screenshot 2 — API keys page.** *Capture:* the Studio API keys page with the
-"Create new key" button (blur any existing keys). *Shows:* where credentials come from and
-why they stay out of git.
+![Screenshot 2: Mistral Studio API keys page](images/screenshot-2.png)
+
+*The Studio API keys page with the "Create new key" dialog — where credentials come from.
+A key is shown once when created: store it in an environment variable, never in git,
+slides or chat.*
 
 > 🔐 **Teaching moment:** ask students where secrets may live (env vars, secret managers)
 > and where they may not (source code, screenshots, chat). Revisit in Module 7.
@@ -173,9 +175,10 @@ why they stay out of git.
 1. Open [console.mistral.ai/build/connectors](https://console.mistral.ai/build/connectors).
 2. Find **Google Drive** (`google_drive_mcp`) and connect it with your Google account.
 
-📸 **Screenshot 3 — Connectors page.** *Capture:* the Studio connectors page showing Google
-Drive with a Connect/Connected state. *Shows:* the connector catalog and connection state —
-the agent uses *this* connection, acting as the signed-in user.
+![Screenshot 3: Mistral Studio connectors page](images/screenshot-3.png)
+
+*The Studio connectors page — Google Drive shows as Connected (green check). The agent
+uses this connection, acting as the signed-in user (on behalf of).*
 
 ## 2.4 Clone and inspect
 
@@ -469,6 +472,8 @@ and remembered state in a real conversation.
 📸 **Screenshot 6 — Studio sessions.** *Capture:* [console.mistral.ai → Managed Agents →
 Sessions](https://console.mistral.ai/build/managed-agents/sessions) listing the session.
 *Shows:* sessions are stored server-side; the worker can restart and resume.
+*If the page says "No sessions yet", the agent has not completed a run yet — go back to
+Module 6.2, run the demo, then capture this page.*
 
 ## 6.4 Other ways to talk to it
 
@@ -624,6 +629,11 @@ Three terminal images are already generated and inserted (Modules 2.1, 2.4, 5.1)
 `terminal-versions.png`, `terminal-agents-info.png`, `terminal-pytest.png` — real output
 from the build environment. The remaining captures are web consoles that require **your**
 login; they cannot be generated from outside your account. Each takes about a minute.
+
+**Status:** Screenshots 2 (API keys) and 3 (connectors) are captured and inserted.
+Screenshot 6 must be **retaken after the first successful agent run** — an early capture
+shows the empty "No sessions yet" state. Screenshots 4 and 5 are captured during the
+Module 6 demo on the instructor's machine.
 
 **General tips:** use a clean browser profile (no personal tabs or bookmarks visible), zoom
 to 100–110%, capture only the relevant panel, and **blur any API keys, `shareContext`
