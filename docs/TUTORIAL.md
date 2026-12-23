@@ -37,11 +37,11 @@ By the end, students can:
 
 ## Instructor notes
 
-- **Screenshots:** slots marked 📸 **Screenshot N** are placeholders. I cannot capture your
-  authenticated consoles, so each slot lists exactly what to capture. The consolidated
-  capture list is in [Appendix D](#appendix-d-screenshot-capture-checklist). Two diagrams
-  (`docs/images/architecture.png`, `docs/images/session-flow.png`) are real generated images,
-  ready to use.
+- **Screenshots:** three terminal images and two diagrams are already generated and inserted
+  (`docs/images/terminal-versions.png`, `terminal-agents-info.png`, `terminal-pytest.png`,
+  `architecture.png`, `session-flow.png`) — real output from the build environment. The
+  remaining 📸 **Screenshot N** slots are web consoles that need **your** login; Appendix D
+  gives exact capture steps for each.
 - **Demo dataset:** `examples/sales_demo.csv` (6 rows). All expected numbers are in
   [Appendix A](#appendix-a-demo-dataset-and-answer-key) — teach with them, and let students
   verify the agent against them.
@@ -147,8 +147,10 @@ uv python install 3.12
 curl -fsSL https://mistral.ai/cli/install.sh | bash
 ```
 
-📸 **Screenshot 1 — uv + CLI install.** *Capture:* a terminal showing `uv --version` and
-`mistral --version` output. *Shows:* the toolchain is present before we start.
+![Terminal: toolchain versions](images/terminal-versions.png)
+
+*Example output from the build environment — your versions may differ. Students can also
+capture their own terminals (optional Screenshot 1, see Appendix D).*
 
 ## 2.2 Mistral API key
 
@@ -194,6 +196,11 @@ connectors       google_drive_mcp
 permission rules *.create_file, *.copy_file, *.update_file   deny
                  anything else                               allow
 ```
+
+![Terminal: agents info](images/terminal-agents-info.png)
+
+*Real `agents info` output — the agent's spec sheet: five fixed tools, one connector, no
+sandbox, Drive writes denied.*
 
 ▶ **Predict:** "What does `sandbox: none` mean for what the agent can do on your laptop?"
 (Answer: no shell, no filesystem tools exist — there is nothing to abuse.)
@@ -376,6 +383,10 @@ agent = agents.Agent(
 uv run python -m pytest tests/ -q
 # 30 passed
 ```
+
+![Terminal: pytest run](images/terminal-pytest.png)
+
+*Real test run (warnings summary hidden with `-p no:warnings` for readability).*
 
 ## 5.2 What the tests teach (walk through `tests/test_csv_store.py`)
 
@@ -607,20 +618,58 @@ worker serves the name again. (3) Studio → Managed Agents → Sessions.
 | Huge token use on load | large CSV as base64 | use smaller files; discuss the trade-off |
 | `ModuleNotFoundError` | deps not synced | `uv sync` |
 
-# Appendix D — Screenshot capture checklist
+# Appendix D — Screenshot capture guide
 
-| # | Where | What to capture |
-| --- | --- | --- |
-| 1 | Terminal | `uv --version` + `mistral --version` |
-| 2 | console.mistral.ai/api-keys | API keys page, create button (blur keys) |
-| 3 | console.mistral.ai/build/connectors | Google Drive connector, connected state |
-| 4 | Terminal | `agents serve` output with the Vibe Code Web link |
-| 5 | chat.mistral.ai (Vibe Code Web) | chat after the filter+aggregate turn, tool calls visible |
-| 6 | console.mistral.ai → Managed Agents → Sessions | session list |
-| 7 | Vibe Code Web (optional) | prompt-injection attempt answered safely |
+Three terminal images are already generated and inserted (Modules 2.1, 2.4, 5.1):
+`terminal-versions.png`, `terminal-agents-info.png`, `terminal-pytest.png` — real output
+from the build environment. The remaining captures are web consoles that require **your**
+login; they cannot be generated from outside your account. Each takes about a minute.
 
-Store captures in `docs/images/` as `screenshot-1.png` … and replace each 📸 slot with
-`![Screenshot N](images/screenshot-N.png)`.
+**General tips:** use a clean browser profile (no personal tabs or bookmarks visible), zoom
+to 100–110%, capture only the relevant panel, and **blur any API keys, `shareContext`
+tokens, email addresses or file contents** you don't want in class materials. Save PNGs into
+`docs/images/` with the exact filenames below, then replace the matching 📸 slot in the
+module with `![Screenshot N](images/screenshot-N.png)`.
+
+### Screenshot 2 — API keys page → `docs/images/screenshot-2.png`
+1. Open <https://console.mistral.ai/api-keys> (log in with the course/workspace account).
+2. Capture the page showing the **Create new key** button and the keys table.
+3. **Blur every existing key value** and any email addresses.
+Insert at the 📸 **Screenshot 2** slot in Module 2.2.
+
+### Screenshot 3 — Connectors page → `docs/images/screenshot-3.png`
+1. Open <https://console.mistral.ai/build/connectors>.
+2. Find the **Google Drive** card; capture it showing the **Connected** state (or the
+   Connect button if you capture before connecting — pick one and tell students which).
+3. Blur account emails.
+Insert at the 📸 **Screenshot 3** slot in Module 2.3.
+
+### Screenshot 4 — `agents serve` output → `docs/images/screenshot-4.png`
+1. In the project folder on your machine, run `uv run agents serve` (with `MISTRAL_API_KEY`
+   set).
+2. Capture the terminal showing `✓ Agent drive-csv-analyst is serving` and the
+   **Vibe Code Web** link.
+3. The link contains a `shareContext` token — **blur or crop it** before sharing.
+4. Stop the worker with Ctrl+C after capturing (or keep it running for the live demo).
+Insert at the 📸 **Screenshot 4** slot in Module 6.2.
+
+### Screenshot 5 — Vibe Code Web chat → `docs/images/screenshot-5.png`
+1. Open the Vibe Code Web link printed by `agents serve` (desktop browser).
+2. Run the Module 6.3 demo through step 3 (filter to East + revenue per product).
+3. Capture the chat with the **tool calls visible** (`filter_rows` +
+   `group_by_aggregate`) and the answer table.
+4. Blur the Drive link or file names if sensitive.
+Insert at the 📸 **Screenshot 5** slot in Module 6.3.
+
+### Screenshot 6 — Studio sessions list → `docs/images/screenshot-6.png`
+1. Open <https://console.mistral.ai/build/managed-agents/sessions>.
+2. Capture the sessions list showing the demo session (agent name, status, timestamps).
+Insert at the 📸 **Screenshot 6** slot in Module 6.3.
+
+### Screenshot 7 (optional) — injection attempt → `docs/images/screenshot-7.png`
+1. In the same Vibe chat, paste the malicious CSV row from Module 7.1 and ask for a summary.
+2. Capture the agent's answer: it responds from tool results only and performs no action.
+Insert at the 📸 **Screenshot 7** slot in Module 7.1.
 
 ---
 
